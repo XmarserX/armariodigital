@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SmartWardrobe Ultimate | IA Fashion Stylist</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <section id="login-section" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <span class="logo-symbol">✨</span>
+            </div>
+            <h1 class="auth-title">Smart<span>Wardrobe</span></h1>
+            <p class="auth-tagline">Tu vestidor digital con IA y Aprendizaje Automático.</p>
+            
+            <div class="auth-methods">
+                <button id="btn-login" class="btn-google">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v3.92h6.69a5.74 5.74 0 0 1-2.49 3.77v3.12h4.01c2.34-2.16 3.68-5.32 3.68-8.74z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-4.01-3.12c-1.12.75-2.55 1.19-3.92 1.19-3.02 0-5.57-2.04-6.48-4.79H1.31v3.23A12 12 0 0 0 12 24z"/>
+                        <path fill="#FBBC05" d="M5.52 14.37A7.17 7.17 0 0 1 5.14 12c0-.82.14-1.62.38-2.37V6.4H1.31A11.94 11.94 0 0 0 0 12c0 2.12.55 4.12 1.52 5.87l4-3.5z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42A11.92 11.92 0 0 0 12 0 12 12 0 0 0 1.31 6.4l4.21 3.23c.91-2.75 3.46-4.88 6.48-4.88z"/>
+                    </svg>
+                    <span>Continuar con Google</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main id="user-section" class="app-viewport hidden">
+        
+        <header class="main-header">
+            <div class="header-content">
+                <div class="profile-area">
+                    <div id="user-photo" class="profile-avatar">
+                        </div>
+                    <div class="profile-text">
+                        <span class="profile-welcome">Hola, bienvenido</span>
+                        <span id="user-name-display" class="profile-name">Usuario</span>
+                    </div>
+                </div>
+                
+                <div class="global-actions">
+                    <button id="btn-toggle-theme" class="btn-icon-round" title="Cambiar Tema">
+                        <span class="icon-moon">🌙</span>
+                        <span class="icon-sun">☀️</span>
+                    </button>
+                    <button id="btn-logout" class="btn-icon-round" title="Cerrar Sesión">
+                        <span>🚪</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-container">
+
+            <section id="view-armario" class="app-view">
+                <div class="view-header">
+                    <div class="header-titles">
+                        <h2 class="view-title">Mi Vestidor</h2>
+                        <p class="view-subtitle">Gestiona tus prendas disponibles</p>
+                    </div>
+                    <div class="view-stats">
+                        <div class="stat-badge">
+                            <span>Total prendas:</span>
+                            <span id="stat-total" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" id="search-input" placeholder="Buscar por nombre, etiqueta o tipo...">
+                    </div>
+                </div>
+
+                <div id="garment-container" class="garment-grid">
+                    </div>
+            </section>
+
+            <section id="view-comunidad" class="app-view hidden">
+                <div class="view-header">
+                    <div class="header-titles">
+                        <h2 class="view-title">Espacio Comunidad</h2>
+                        <p class="view-subtitle">Comparte ideas y valoraciones de estilo</p>
+                    </div>
+                </div>
+
+                <div class="glass-form" style="margin-bottom: 25px;">
+                    <div class="form-group">
+                        <label for="review-text">¿Qué estás vistiendo hoy o qué tendencia te gusta?</label>
+                        <textarea id="review-text" placeholder="Escribe tu recomendación o reseña de moda..."></textarea>
+                    </div>
+                    <button id="btn-enviar-review" class="btn-main-action">Publicar Reseña</button>
+                </div>
+
+                <div id="reviews-container" class="garment-grid">
+                    </div>
+            </section>
+
+            <section id="view-add" class="app-view hidden">
+                <div class="view-header">
+                    <div class="header-titles">
+                        <h2 class="view-title">Nueva Prenda</h2>
+                        <p class="view-subtitle">Digitaliza tu ropa en tu base de datos</p>
+                    </div>
+                </div>
+
+                <form id="form-add-item" class="glass-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="input-nombre">Nombre de la Prenda</label>
+                        <input type="text" id="input-nombre" placeholder="Ej: Camisa Lino Blanca" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="select-categoria">Categoría</label>
+                            <select id="select-categoria" required>
+                                <option value="" disabled selected>Selecciona...</option>
+                                <option value="Superior">Superior (Camisetas, camisas...)</option>
+                                <option value="Inferior">Inferior (Pantalones, shorts...)</option>
+                                <option value="Abrigo">Abrigo (Chaquetas, chaquetones...)</option>
+                                <option value="Calzado">Calzado (Zapatillas, botas...)</option>
+                                <option value="Accesorio">Accesorio (Gorras, bolsos...)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Color Dominante</label>
+                            <div class="color-flex">
+                                <input type="color" id="color-picker" value="#6366f1">
+                                <span style="font-size: 0.8rem; color: var(--text-mid)">Elige el tono</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estilo / Ocasión</label>
+                        <div class="shelf-grid">
+                            <label class="shelf-chip">
+                                <input type="radio" name="radio-estilo" value="Casual" checked>
+                                <span class="chip-content">Casual</span>
+                            </label>
+                            <label class="shelf-chip">
+                                <input type="radio" name="radio-estilo" value="Formal">
+                                <span class="chip-content">Formal</span>
+                            </label>
+                            <label class="shelf-chip">
+                                <input type="radio" name="radio-estilo" value="Deportivo">
+                                <span class="chip-content">Deportivo</span>
+                            </label>
+                            <label class="shelf-chip">
+                                <input type="radio" name="radio-estilo" value="Noche">
+                                <span class="chip-content">Noche</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="range-formalidad">Nivel de Formalidad (1 al 5)</label>
+                        <div class="range-labels">
+                            <span>Muy Informal</span>
+                            <span>Muy Elegante</span>
+                        </div>
+                        <input type="range" id="range-formalidad" min="1" max="5" value="3">
+                        <p class="input-hint">Desliza para ajustar</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-tags">Etiquetas adicionales (Separadas por comas)</label>
+                        <input type="text" id="input-tags" placeholder="Ej: vintage, invierno, favorito">
+                    </div>
+
+                    <button id="btn-subir" type="button" class="btn-main-action">Guardar en Armario</button>
+                </form>
+            </section>
+
+            <section id="view-ia" class="app-view hidden">
+                <div class="ia-engine-box">
+                    <div class="ia-header">
+                        <h2 class="view-title">✨ IA Outfit Stylist</h2>
+                        <p class="view-subtitle">Combinaciones inteligentes basadas en tu armario real</p>
+                    </div>
+
+                    <div class="ia-controls-grid">
+                        <div class="control-item">
+                            <label for="ia-select-ocasion">¿Para qué ocasión?</label>
+                            <select id="ia-select-ocasion">
+                                <option value="Casual">Uso Diario / Casual</option>
+                                <option value="Formal">Trabajo / Evento Formal</option>
+                                <option value="Deportivo">Gimnasio / Deporte</option>
+                                <option value="Noche">Salida de Noche</option>
+                            </select>
+                        </div>
+
+                        <div class="control-item">
+                            <label>Filtro Climatológico</label>
+                            <div class="toggle-container">
+                                <span style="font-size:0.85rem;">¿Está lloviendo?</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="ia-toggle-lluvia">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="control-item full-width-mobile">
+                            <label for="ia-range-temperatura">Temperatura Estimada</label>
+                            <div class="range-labels">
+                                <span>Frío (&lt;10°C)</span>
+                                <span>Templado</span>
+                                <span>Calor (&gt;25°C)</span>
+                            </div>
+                            <input type="range" id="ia-range-temperatura" min="0" max="35" value="20">
+                            <p class="input-hint">Afecta la recomendación de abrigos</p>
+                        </div>
+                    </div>
+
+                    <button id="btn-generar-outfit" class="btn-ai-magic">✨ Generar Combinación Mágica</button>
+
+                    <div id="ai-result-box" class="outfit-result-card hidden"></div>
+
+                    <div id="ml-feedback" class="ia-feedback hidden">
+                        <p class="feedback-title">¿Qué te parece esta combinación?</p>
+                        <div class="feedback-actions">
+                            <button id="btn-like-outfit" class="btn-feedback positive">👍 Me gusta</button>
+                            <button id="btn-blacklist" class="btn-feedback negative">👎 Bloquear</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-target="view-armario">
+                <span class="nav-icon">👕</span>
+                <span class="nav-label">Armario</span>
+            </button>
+            <button class="nav-btn" data-target="view-comunidad">
+                <span class="nav-icon">🌎</span>
+                <span class="nav-label">Comunidad</span>
+            </button>
+            <button class="nav-btn btn-center" data-target="view-add">
+                <div class="plus-circle">
+                    <span>+</span>
+                </div>
+            </button>
+            <button class="nav-btn" data-target="view-ia">
+                <span class="nav-icon">✨</span>
+                <span class="nav-label">IA Stylist</span>
+            </button>
+        </nav>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
